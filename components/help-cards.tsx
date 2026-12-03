@@ -39,7 +39,7 @@ export function HelpHero({ articles, compact = false }: { articles: ArticleSumma
           alt="CPPEM — Central de Ajuda"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 640px) 134vw, 100vw"
         />
       </div>
       <div className="container help-banner-search">

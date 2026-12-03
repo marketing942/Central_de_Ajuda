@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Oxanium, Rajdhani } from "next/font/google";
 import { Crosshair } from "@/components/crosshair";
 import { SiteHeader } from "@/components/site-chrome";
@@ -29,6 +29,11 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
   twitter: { card: "summary_large_image" },
+};
+
+// Barra do navegador do celular no mesmo preto do site.
+export const viewport: Viewport = {
+  themeColor: [{ media: "(max-width: 640px)", color: "#0a0a0b" }],
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {

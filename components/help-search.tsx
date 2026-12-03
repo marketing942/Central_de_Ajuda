@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { normalizeText } from "@/lib/slug";
 
@@ -14,6 +14,8 @@ export type SearchItem = {
 };
 
 const MAX_RESULTS = 8;
+// Só celular de toque: no computador a busca se comporta como sempre.
+const isPhone = () => window.matchMedia("(max-width: 640px) and (pointer: coarse)").matches;
 
 export function HelpSearch({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
@@ -29,8 +31,36 @@ export function HelpSearch({ items }: { items: SearchItem[] }) {
     ? indexed.filter(({ haystack }) => terms.every((term) => haystack.includes(term))).map(({ item }) => item)
     : [];
 
+  const root = useRef<HTMLDivElement>(null);
+  const open = terms.length > 0;
+
+  // Com o teclado aberto, a lista ocupa só o espaço que sobra na tela e rola por dentro.
+  useEffect(() => {
+    const box = root.current;
+    const viewport = window.visualViewport;
+    if (!open || !box || !viewport || !isPhone()) return;
+    const fit = () => {
+      const space = viewport.offsetTop + viewport.height - box.getBoundingClientRect().bottom - 16;
+      box.style.setProperty("--search-max", `${Math.max(160, Math.round(space))}px`);
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    window.addEventListener("scroll", fit, { passive: true });
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+      window.removeEventListener("scroll", fit);
+    };
+  }, [open]);
+
+  // Ao tocar na busca, o campo sobe para o topo e sobra espaço para os resultados.
+  function bringToTop() {
+    if (isPhone()) window.setTimeout(() => root.current?.scrollIntoView({ block: "start" }), 250);
+  }
+
   return (
-    <div className="help-search" role="search">
+    <div ref={root} className="help-search" role="search">
       <label className="help-search-field">
         <Search size={20} aria-hidden />
         <span className="sr-only">Pesquisar pelo assunto</span>
@@ -38,7 +68,13 @@ export function HelpSearch({ items }: { items: SearchItem[] }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => event.key === "Escape" && setQuery("")}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setQuery("");
+            // "Buscar" no teclado do celular: esconde o teclado para ver a lista.
+            if (event.key === "Enter" && isPhone()) event.currentTarget.blur();
+          }}
+          onFocus={bringToTop}
+          enterKeyHint="search"
           placeholder="Pesquise pelo assunto"
           autoComplete="off"
           aria-controls={listId}

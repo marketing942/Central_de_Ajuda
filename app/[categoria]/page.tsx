@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { CategoryIcon } from "@/components/category-icon";
+import { CategoryNav } from "@/components/category-nav";
 import { ArticleCard, HelpHero } from "@/components/help-cards";
 import { JsonLd } from "@/components/json-ld";
 import { ContactSection } from "@/components/site-chrome";
@@ -38,7 +39,7 @@ export default async function CategoryPage({ params }: PageProps<"/[categoria]">
             <Link href="/" className="back-link">
               <ChevronLeft size={16} aria-hidden /> Todas as categorias
             </Link>
-            <nav>
+            <CategoryNav current={category.slug}>
               {categories.map((item) => (
                 <Link key={item.slug} href={`/${item.slug}`} aria-current={item.slug === category.slug ? "page" : undefined}>
                   <CategoryIcon icon={item.icon} size={16} />
@@ -46,7 +47,7 @@ export default async function CategoryPage({ params }: PageProps<"/[categoria]">
                   <small>{item.articleCount}</small>
                 </Link>
               ))}
-            </nav>
+            </CategoryNav>
           </aside>
 
           <div className="category-content">

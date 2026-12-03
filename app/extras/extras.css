@@ -123,3 +123,29 @@
   .ex-box { padding: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ex-status.ativo::before { animation: none; } }
+
+/* celular */
+@media (max-width: 639px) {
+  .ex-page { padding: 1rem 0 2.5rem; }
+  .ex-crumb { margin-bottom: .9rem; }
+  .ex-crumb a { padding: .75rem 0; margin: -.75rem 0; }
+  .ex-head { margin-bottom: 1.25rem; }
+  .ex-title { font-size: 1.55rem; }
+  .ex-grid { gap: .6rem; }
+  .ex-card { gap: .8rem; padding: .9rem; }
+  .ex-card-icon { width: 42px; height: 42px; }
+  .ex-box { padding: 1rem; }
+  .ex-section-label { margin-top: 1.6rem; }
+  .ex-banner { margin-bottom: 1rem; }
+  .ex-banner-art { height: 170px; }
+  .ex-banner-art > svg { opacity: .6; }
+  .ex-actions > a { flex: 1 1 9rem; text-align: center; }
+  .ex-actions .gold-button, .ex-actions .ghost-button { padding-inline: .8rem; }
+  .ex-copy { min-height: 44px; }
+  .ex-tag, .ex-status, .ex-chips li, .ex-linha-sub { font-size: .72rem; }
+  .ex-local .whatsapp-button { align-self: stretch; min-height: 46px; }
+  /* "Encontrar a Selfit": título antes do botão (o wrap-reverse invertia a ordem) */
+  section.ex-box > .ex-local-top { flex-wrap: wrap; }
+  section.ex-box > .ex-local-top > .gold-button { width: 100%; text-align: center; line-height: 1.25; }
+  .ex-linha { gap: .75rem; padding-inline: .85rem; }
+}

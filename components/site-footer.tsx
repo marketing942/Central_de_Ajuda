@@ -20,6 +20,11 @@ function siteHref(path: string) {
   return path.startsWith("http") ? path : `${MAIN_SITE_URL}${path}`;
 }
 
+/** No celular as listas de links abrem e fecham ao tocar no título; no computador isto não aparece. */
+function FoldToggle({ id, label }: { id: string; label: string }) {
+  return <input type="checkbox" id={id} className="footer-toggle" aria-label={label} />;
+}
+
 export async function SiteFooter() {
   const { categories } = await getHelpCenter();
   const year = new Date().getFullYear();
@@ -58,8 +63,9 @@ export async function SiteFooter() {
         </div>
 
         {categories.length > 0 && (
-          <nav className="footer-column" aria-labelledby="footer-central">
-            <h2 id="footer-central">Central de Ajuda</h2>
+          <nav className="footer-column footer-fold" aria-labelledby="footer-central">
+            <FoldToggle id="rodape-central" label="Mostrar links da Central de Ajuda" />
+            <h2 id="footer-central"><label htmlFor="rodape-central">Central de Ajuda</label></h2>
             <ul>
               {categories.map((category) => (
                 <li key={category.slug}>
@@ -79,8 +85,9 @@ export async function SiteFooter() {
           </nav>
         )}
 
-        <nav className="footer-column" aria-labelledby="footer-cppem">
-          <h2 id="footer-cppem">CPPEM</h2>
+        <nav className="footer-column footer-fold" aria-labelledby="footer-cppem">
+          <FoldToggle id="rodape-cppem" label="Mostrar links do CPPEM" />
+          <h2 id="footer-cppem"><label htmlFor="rodape-cppem">CPPEM</label></h2>
           <ul>
             {siteLinks.map(([label, path]) => (
               <li key={label}>
