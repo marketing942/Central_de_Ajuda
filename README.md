@@ -33,6 +33,13 @@ definido em [lib/contact.ts](lib/contact.ts) (o assistente virtual 24h foi desat
 
 O número de destino é trocado no links.cppem.com.br, sem deploy aqui.
 
+### Chat de suporte (webchat do CPPEM Desk)
+
+Todas as páginas carregam `https://desk.cppem.com.br/webchat.js` ([app/layout.tsx](app/layout.tsx)), que mostra o botão
+flutuante do chat (IA primeiro, depois a equipe de Suporte ao aluno). Título, cor, lado do botão, equipe e o liga/desliga ficam
+no Desk, em Configurações › Webchat, sem deploy aqui. Com o chat desligado o script não mostra nada. A mira do cursor sai de cena
+sobre a janela do chat (`html.cppem-wc-over` em [app/globals.css](app/globals.css)).
+
 ## Confirma número (`/confirma`)
 
 Página antifraude: a pessoa digita um telefone e descobre se ele pertence a um canal oficial do CPPEM.

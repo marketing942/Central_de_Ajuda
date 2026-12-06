@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Oxanium, Rajdhani } from "next/font/google";
+import Script from "next/script";
 import { Crosshair } from "@/components/crosshair";
 import { SiteHeader } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/site-footer";
@@ -47,6 +48,8 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
         </div>
         {modal}
         <Crosshair />
+        {/* Chat de suporte do CPPEM Desk (webchat): só cria o botão; a janela abre no clique. Aparência e liga/desliga ficam no Desk. */}
+        <Script src="https://desk.cppem.com.br/webchat.js" strategy="lazyOnload" />
       </body>
     </html>
   );

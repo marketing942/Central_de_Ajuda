@@ -483,3 +483,5 @@ html.has-crosshair, html.has-crosshair * { cursor: none !important; }
 .crosshair.is-fire .crosshair-art { transform: scale(.72); }
 .crosshair.is-lock.is-fire .crosshair-art { transform: rotate(45deg) scale(.72); }
 @media (prefers-reduced-motion: reduce) { .crosshair-art { transition: none; } }
+/* Sobre a janela do chat (outro documento) a página não recebe o ponteiro: o chat avisa e a mira sai de cena (classe posta pelo código do webchat). */
+html.cppem-wc-over .crosshair { opacity: 0 !important; }
